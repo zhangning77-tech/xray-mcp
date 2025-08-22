@@ -1,0 +1,53 @@
+# Xray Configuration Example
+# This file can be used to configure xray behavior
+
+# Plugins to enable
+plugins:
+  - xss
+  - sqldet
+  - cmd-injection
+  - xxe
+  - ssrf
+  - path-traversal
+  - upload
+  - brute-force
+  - jsonp
+  - redirect
+  - crlf-injection
+  - xstream
+
+# HTTP configuration
+http:
+  proxy: ""  # Upstream proxy if needed
+  timeout: 30
+  max_redirect: 5
+  headers:
+    User-Agent: "Mozilla/5.0 (compatible; xray-security-scanner)"
+
+# Scan configuration
+scan:
+  max_depth: 10
+  max_page_count: 1000
+  max_crawl_count: 10000
+
+# Output configuration
+output:
+  json_output:
+    enabled: true
+    
+# Rate limiting
+rate_limit:
+  enabled: true
+  requests_per_second: 10
+
+# Custom POCs directory (optional)
+# poc_dir: ./pocs
+
+# Exclude patterns
+exclude:
+  - "*.jpg"
+  - "*.png"
+  - "*.gif"
+  - "*.pdf"
+  - "*.zip"
+  - "*.exe"

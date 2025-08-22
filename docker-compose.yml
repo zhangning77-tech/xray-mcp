@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  xray-mcp-server:
+    build: .
+    container_name: xray-mcp-server
+    environment:
+      - XRAY_PATH=/usr/local/bin/xray
+      - XRAY_OUTPUT_DIR=/app/xray-results
+      - XRAY_CONFIG=/app/config/xray-config.yaml
+    volumes:
+      - ./xray-results:/app/xray-results
+      - ./config:/app/config:ro
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+    networks:
+      - xray-network
+
+networks:
+  xray-network:
+    driver: bridge
